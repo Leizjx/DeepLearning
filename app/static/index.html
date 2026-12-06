@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111c28">
+  <title>RoadLens · Phát hiện hư hỏng mặt đường</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e8f26b'/%3E%3Cpath d='M19 48 26 16M45 48 38 16M32 17v7m0 6v8m0 6v5' stroke='%23111c28' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 27 12 5m13 22L20 5M16 5v5m0 5v5m0 5v3"/></svg></span>RoadLens<span class="brand-dot">.</span></a>
+    <div class="workspace-label">KHÔNG GIAN LÀM VIỆC</div>
+    <nav aria-label="Điều hướng"><a class="nav-active" href="#analysis"><svg viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6M8 12h8m-4-4v8"/></svg>Phân tích mặt đường</a><a href="#guide"><svg viewBox="0 0 24 24"><path d="M4 4h6l2 2 2-2h6v15h-6l-2 2-2-2H4zM12 6v15"/></svg>Hướng dẫn dự án</a></nav>
+    <div class="sidebar-bottom"><div class="tiny-tag">ĐỒ ÁN HỌC SÂU</div><p>Quan sát mặt đường.<br>Nhìn rõ hư hỏng.</p><span>YOLO11 / Object Detection</span></div>
+  </aside>
+  <div class="page">
+    <header class="topbar"><span>Không gian làm việc <span class="slash">/</span> <strong>Phân tích</strong></span><span class="local-tag">Chạy cục bộ</span></header>
+    <main id="analysis">
+      <section class="intro"><div><div class="eyebrow"><span></span> ROAD SURFACE INTELLIGENCE</div><h1>Mỗi hư hỏng,<br>một góc nhìn rõ hơn.</h1><p>Tải ảnh hoặc video mặt đường để phát hiện ổ gà và các dạng vết nứt bằng YOLO11.</p></div><div class="road-art" aria-hidden="true"><svg viewBox="0 0 360 200"><defs><linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#314254"/><stop offset="1" stop-color="#15222f"/></linearGradient></defs><path d="M117 0h126l87 200H30Z" fill="url(#road)"/><path d="m126 0-71 200M234 0l71 200" stroke="#8393a1" stroke-width="2"/><path d="M180 0v28m0 20v38m0 28v56" stroke="#e8f26b" stroke-width="4"/><path d="m230 122-12 12 9 10-16 17 9 22m-2-49-14 2m7 25-14-5" stroke="#8b9da8" fill="none" stroke-width="2"/><path d="M20 30h32M36 14v32m273 106h26m-13-13v26" stroke="#455564"/><circle cx="280" cy="42" r="4" fill="#e8f26b"/></svg><span>HIỂU BỀ MẶT. THẤY CHI TIẾT.</span></div></section>
+      <div class="analysis-layout">
+        <div class="primary-column">
+          <section class="card upload-card" aria-labelledby="upload-heading">
+            <div class="card-heading"><div><span class="section-kicker">DỮ LIỆU ĐẦU VÀO</span><h2 id="upload-heading">Bắt đầu một phân tích</h2></div><span class="subtle-tag">Ảnh & video</span></div>
+            <div id="dropzone" class="dropzone">
+              <div class="upload-symbol" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 21V6m-6 6 6-6 6 6M6 21v6h20v-6"/></svg></div>
+              <h3>Kéo thả ảnh hoặc video vào đây</h3><p>hoặc chọn tệp từ thiết bị của bạn</p>
+              <button id="choose-file" class="button button-dark" type="button">Chọn tệp</button>
+              <input id="file-input" type="file" accept=".jpg,.jpeg,.png,.webp,.mp4,.mov,.avi,.mkv,.webm" hidden>
+              <span class="file-types">JPG, PNG, WebP · tối đa 20 MB<br>MP4, MOV, AVI, MKV, WebM · tối đa 100 MB / 120 giây</span>
+            </div>
+            <div id="selected-file" class="selected-file" hidden><div class="file-icon" aria-hidden="true">▧</div><div class="file-description"><strong id="file-name"></strong><span id="file-size"></span></div><button id="change-file" class="text-button" type="button">Đổi tệp</button></div>
+            <div id="input-preview" class="input-preview" hidden></div>
+            <div class="upload-footer"><span>Khung phát hiện và tọa độ pixel trên ảnh</span><button id="analyze" class="button button-accent" disabled type="button">Phân tích mặt đường <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m6 0h4v-4M7 10h6m-3-3v6"/></svg></button></div>
+            <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+            <div id="progress-area" class="progress-area" hidden><div><strong id="progress-label">Đang xử lý…</strong><span id="progress-text"></span></div><progress id="progress" max="100"></progress><p>Vui lòng giữ trang này mở để nhận kết quả.</p></div>
+          </section>
+          <section id="results" class="card results-card" aria-labelledby="results-heading">
+            <div class="card-heading"><div><span class="section-kicker">KẾT QUẢ PHÂN TÍCH</span><h2 id="results-heading">Quan sát đến từng chi tiết</h2></div><span id="result-badge" class="subtle-tag">Chưa có kết quả</span></div>
+            <div id="empty-result" class="empty-result"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="40" rx="5"/><path d="m11 44 14-13 10 8 9-14 10 19"/><circle cx="23" cy="24" r="3"/></svg><h3>Kết quả sẽ hiển thị tại đây</h3><p>Ảnh có khung phát hiện, nhãn phân loại<br>và độ tin cậy cho từng vị trí hư hỏng.</p></div>
+            <div id="result-content" hidden>
+              <div id="result-counts" class="result-counts"></div>
+              <div class="result-toolbar"><div class="view-tabs" role="group" aria-label="Chọn ảnh hiển thị"><button id="view-result" class="active" type="button">Có đánh dấu</button><button id="view-original" type="button">Bản gốc</button></div><span id="result-timing"></span></div>
+              <div id="result-media" class="result-media"></div>
+              <p id="counting-note" class="counting-note"></p>
+              <div id="downloads" class="downloads"></div>
+              <details class="detection-details"><summary>Chi tiết các vị trí phát hiện <span id="detail-count"></span></summary><div class="table-scroll"><table><thead><tr><th>Loại hư hỏng</th><th>Độ tin cậy</th><th>Tọa độ (x₁, y₁, x₂, y₂)</th><th>Thời điểm</th></tr></thead><tbody id="detection-rows"></tbody></table></div><p id="table-note"></p></details>
+              <div class="result-actions"><button id="delete-result" class="text-button" type="button">Xóa kết quả này</button></div>
+            </div>
+          </section>
+        </div>
+        <aside class="settings-column">
+          <section class="card model-card"><div class="section-kicker">MÔ HÌNH PHÂN TÍCH</div><div class="model-title"><h2>YOLO11</h2><span>DETECT</span></div><p>Phát hiện và phân loại bốn dạng hư hỏng mặt đường.</p><div id="model-status" class="model-status">Đang kiểm tra mô hình…</div><p id="model-message" class="model-message"></p><button id="refresh-model" class="text-button" type="button">Kiểm tra lại</button></section>
+          <section class="card settings-card"><h2>Thông số phát hiện</h2><div class="slider-label"><label for="confidence">Ngưỡng tin cậy</label><output id="confidence-value" for="confidence">25%</output></div><input id="confidence" type="range" min="5" max="95" value="25" step="5"><p>Tăng ngưỡng để giữ lại các dự đoán có độ tin cậy cao hơn.</p><div class="slider-label"><label for="iou">Ngưỡng IoU (NMS)</label><output id="iou-value" for="iou">0.45</output></div><input id="iou" type="range" min="10" max="90" value="45" step="5"><p>Điều chỉnh mức loại bỏ các khung phát hiện trùng lặp.</p></section>
+          <section class="card legend-card"><h2>Nhận diện 4 loại hư hỏng</h2><div class="legend-item"><span class="damage-icon blue">╱</span><div><strong>Nứt dọc</strong><span>Longitudinal crack</span></div><code>D00</code></div><div class="legend-item"><span class="damage-icon purple">∿</span><div><strong>Nứt ngang</strong><span>Transverse crack</span></div><code>D10</code></div><div class="legend-item"><span class="damage-icon amber">⋈</span><div><strong>Nứt mạng lưới</strong><span>Alligator crack</span></div><code>D20</code></div><div class="legend-item"><span class="damage-icon rose">◌</span><div><strong>Ổ gà</strong><span>Pothole</span></div><code>D40</code></div></section>
+          <div class="info-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></svg><p>Độ tin cậy là điểm dự đoán của mô hình. Kết quả cần được kiểm tra trên dữ liệu thực tế.</p></div>
+        </aside>
+      </div>
+      <section id="guide" class="guide-section"><div><div class="eyebrow">TỪ DỮ LIỆU ĐẾN ỨNG DỤNG</div><h2>Quy trình của dự án</h2><p>Mô hình cần được huấn luyện trên dữ liệu hư hỏng mặt đường trước khi bắt đầu phân tích.</p></div><div class="guide-steps"><article><span>01 / DỮ LIỆU</span><h3>Chuẩn bị RDD2022</h3><p>Tải dữ liệu có nhãn, chuyển XML sang YOLO và chia train / val / test theo nhóm.</p></article><article><span>02 / HUẤN LUYỆN</span><h3>Fine-tune trên GPU</h3><p>Mở notebook đi kèm trên Colab hoặc Kaggle, huấn luyện YOLO11 và đánh giá trên test.</p></article><article><span>03 / TÍCH HỢP</span><h3>Đưa mô hình vào web</h3><p>Chép best.pt vào thư mục weights, cài thư viện học sâu và khởi động lại máy chủ.</p></article></div><a href="https://github.com/sekilab/RoadDamageDetector" target="_blank" rel="noreferrer">Nguồn dữ liệu RDD2022</a><a href="https://docs.ultralytics.com/models/yolo11/" target="_blank" rel="noreferrer">Tài liệu YOLO11</a></section>
+      <footer><span>RoadLens<span class="brand-dot">.</span> <span class="footer-divider">/</span> Phát hiện hư hỏng mặt đường</span><span>Đồ án học sâu · YOLO11</span></footer>
+    </main>
+  </div>
+</body>
+</html>

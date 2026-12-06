@@ -1,0 +1,10 @@
+# Generated automatically by scripts.prepare_dataset; paths are relative to this file.
+path: ../data/road_damage
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: D00
+  1: D10
+  2: D20
+  3: D40

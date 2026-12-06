@@ -1,0 +1,4 @@
+RDD2022 by Deeksha Arya et al. Official Figshare: https://doi.org/10.6084/m9.figshare.21431547
+License on the Figshare item: CC BY 4.0.
+The test video is a derived slideshow of the four listed still images, resized to 720x720.
+See manifest.json for original XML/image identifiers. These samples do not replace aggregate test evaluation.

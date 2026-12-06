@@ -1,0 +1,47 @@
+{
+  "images": [
+    {
+      "file": "longitudinal_crack.jpg",
+      "class": "D00",
+      "split": "test",
+      "source_xml": "India/train/annotations/xmls/India_004618.xml",
+      "source_image": "eabc87890b365c6c23925d10.jpg",
+      "selection": "largest ground-truth box for this class; not selected by model predictions"
+    },
+    {
+      "file": "transverse_crack.jpg",
+      "class": "D10",
+      "split": "test",
+      "source_xml": "India/train/annotations/xmls/India_000862.xml",
+      "source_image": "adb7f9cc83a4f91f7ae21c04.jpg",
+      "selection": "largest ground-truth box for this class; not selected by model predictions"
+    },
+    {
+      "file": "alligator_crack.jpg",
+      "class": "D20",
+      "split": "test",
+      "source_xml": "India/train/annotations/xmls/India_003654.xml",
+      "source_image": "424395267be42b8b436ed487.jpg",
+      "selection": "largest ground-truth box for this class; not selected by model predictions"
+    },
+    {
+      "file": "pothole.jpg",
+      "class": "D40",
+      "split": "test",
+      "source_xml": "India/train/annotations/xmls/India_009129.xml",
+      "source_image": "23018cd408eb0111c97c6cbd.jpg",
+      "selection": "largest ground-truth box for this class; not selected by model predictions"
+    },
+    {
+      "file": "no_target_damage.jpg",
+      "split": "test",
+      "source_xml": "India/train/annotations/xmls/India_006935.xml"
+    }
+  ],
+  "video": {
+    "frames": 24,
+    "fps": 6,
+    "note": "Software test slideshow made from four held-out still images; not an independent driving video."
+  },
+  "source": "https://figshare.com/articles/dataset/21431547"
+}
